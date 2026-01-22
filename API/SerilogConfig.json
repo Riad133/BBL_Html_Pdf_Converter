@@ -1,0 +1,36 @@
+{
+  "Serilog": {
+    "Using": [],
+    "MinimumLevel": {
+      "Default": "Information",
+      "Override": {
+        "Microsoft": "Error",
+        "System": "Error"
+      }
+    },
+    "WriteTo": [
+      {
+        "Name": "File",
+        "Args": {
+          "path": "D://HTMLPDFLog//log-.log",
+          "rollingInterval": "Day",       
+          "outputTemplate": "CoordinateId: {CoordinateId} {NewLine:1} {Timestamp}{NewLine:1}{Level}: {Message}{NewLine:1}{Exception:1}{NewLine:1}",
+
+          "rollOnFileSizeLimit": true,
+          "fileSizeLimitBytes": 2000000, // 2MB
+          "shared": true
+        }
+      }
+    ],
+    "Enrich": [
+      "FromLogContext",
+      "WithMachineName",
+      "WithProcessId",
+      "WithThreadId"
+    ],
+    "Properties": {
+      "ApplicationName": "BblMaster.WebApp",
+      "CoordinateId": "1234"
+    }
+  }
+}

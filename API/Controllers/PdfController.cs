@@ -1,9 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using API.Contract;
+using Microsoft.AspNetCore.Mvc;
 using SelectPdf;
-using System.IO;
 namespace API.Controllers
 {
-    
+
 
     [ApiController]
     [Route("api/pdf")]
@@ -32,7 +32,8 @@ namespace API.Controllers
             // Check HTML file exists
             if (!System.IO.File.Exists(htmlFilePath))
             {
-                return NotFound("HTML file not found.");
+                return BadRequest(Envelope.Error("HTML file not found."));
+
             }
 
             // Read HTML content
@@ -56,11 +57,11 @@ namespace API.Controllers
             doc.Save(pdfFilePath);
             doc.Close();
 
-            return Ok(new
+            return Ok(Envelope.Ok(new
             {
                 Message = "PDF generated successfully",
                 PdfPath = pdfFilePath
-            });
+            }));
         }
     }
 

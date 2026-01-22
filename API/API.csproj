@@ -9,6 +9,7 @@
   <ItemGroup>
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
 	  <PackageReference Include="Select.HtmlToPdf.NetCore" Version="25.2.0" />
+	  <PackageReference Include="Serilog.AspNetCore" Version="6.1.0" />
 
   </ItemGroup>
 

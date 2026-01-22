@@ -1,6 +1,13 @@
-var builder = WebApplication.CreateBuilder(args);
+using API.CustomMiddelWare;
+using Serilog;
 
+var builder = WebApplication.CreateBuilder(args);
+Log.Logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(builder.Configuration)
+    .CreateLogger();
 // Add services to the container.
+// Add services to the container.
+builder.Host.UseSerilog(); // Use Serilog for logging
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -17,7 +24,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
+app.UseMiddleware<ExceptionFormattingMiddleware>();
 app.UseAuthorization();
 
 app.MapControllers();
